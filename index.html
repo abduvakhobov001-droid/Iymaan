@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Imaan Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--card:#F3F6F4;--ink:#10231C;--mute:#5B6F66;--pri:#0E3B2F;--onpri:#fff;--gold:#E0B83A;--line:#E1EAE5;--ok:#1E8E5A;--bad:#D32F2F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1A15;--card:#12261F;--ink:#E6F2EC;--mute:#8FA89D;--pri:#2FA77C;--onpri:#06130E;--gold:#E8C14A;--line:#21392F;--ok:#4CC98C;--bad:#FF6B6B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1A15;--card:#12261F;--ink:#E6F2EC;--mute:#8FA89D;--pri:#2FA77C;--onpri:#06130E;--gold:#E8C14A;--line:#21392F;--ok:#4CC98C;--bad:#FF6B6B;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-weight:600;line-height:1.45;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 6px;background:none;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800}
+.chip{background:var(--card);border:2px solid var(--line);padding:4px 11px;border-radius:99px;font-size:14px;font-weight:800;margin-left:6px}
+main{max-width:520px;margin:0 auto;padding:18px}
+h1{font-size:25px;line-height:1.2;margin:0 0 14px;font-weight:800}
+h2{font-size:20px;line-height:1.3;margin:6px 0 10px;font-weight:800}
+.mute{color:var(--mute);font-size:14px;margin:6px 0}
+.center{text-align:center}
+.f{display:block;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:9px 14px;margin-bottom:10px}
+.f small{display:block;color:var(--mute);font-size:13px}
+.f input,.f select{width:100%;border:0;background:none;outline:0;font-size:17px;font-weight:800;padding:2px 0}
+.f select option{color:#10231C}
+.msg{min-height:20px;font-size:14px;font-weight:800;margin:-4px 0 8px 4px}
+.err{color:var(--bad)}.okk{color:var(--ok)}
+.cta{width:100%;padding:15px;border-radius:14px;background:var(--gold);color:#2A2100;font-weight:800;font-size:17px;margin-top:6px}
+.sec{width:100%;padding:13px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;margin-top:8px}
+.link{display:block;margin:14px auto 0;color:var(--pri);font-weight:800}
+.gs{display:flex;gap:10px;margin-bottom:10px}
+.gb{flex:1;height:64px;display:grid;place-items:center;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--mute)}
+.gb.on{border-color:var(--pri);background:var(--pri);color:var(--onpri)}
+.langs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.lang{flex:none;padding:9px 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:800}
+.lang.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}.stat small{color:var(--mute)}
+.gc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.opts{display:grid;gap:10px;margin-bottom:12px}
+.opt{padding:15px;border-radius:14px;background:var(--card);border:2px solid var(--line);text-align:left;font-weight:800}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,var(--card))}
+.fb{padding:12px 14px;border-radius:12px;font-weight:800;margin-bottom:8px}
+.fb.good{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.fb.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.big{font-size:64px;font-weight:800;color:var(--pri)}
+.code{font-size:32px;font-weight:800;letter-spacing:3px;background:var(--card);border:2px dashed var(--gold);border-radius:14px;padding:16px;margin:14px 0;user-select:all}
+.av{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.pt{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.pt h1{margin:0}
+.gear{font-size:26px;padding:4px 8px}
+.back{font-size:28px;color:var(--ink);padding:0 10px 0 0;font-weight:800}
+.ps{display:flex;gap:16px;align-items:center}
+.pi{flex:1;min-width:0}
+.pn{font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.pc{display:flex;justify-content:space-between;text-align:left}
+.pc b{display:block;font-size:20px}.pc small{color:var(--mute)}
+.badge{display:inline-block;background:var(--gold);color:#2A2100;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:middle}
+.ptabs{display:flex;overflow-x:auto;border-bottom:2px solid var(--line);margin:14px 0}
+.ptabs button{flex:none;padding:10px 16px;color:var(--mute);font-weight:800;border-bottom:3px solid transparent;margin-bottom:-2px}
+.ptabs .on{color:var(--ink);border-color:var(--pri)}
+.chart{display:flex;gap:8px;height:150px;align-items:stretch}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.chart i{display:block;width:100%;background:var(--pri);border-radius:8px 8px 0 0;min-height:3px}
+.chart small{font-size:12px;color:var(--mute)}
+.rows{background:var(--card);border-radius:18px;border:2px solid var(--line);padding:4px 16px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.row:last-child{border:0}.row small{color:var(--mute);font-size:15px}.row b{text-align:right}
+.bd{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:2px solid var(--line);margin-bottom:8px}
+.bd.off{opacity:.45}.bd span{font-size:24px}
+.tabs{display:flex;background:var(--card);border-radius:99px;border:2px solid var(--line);margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border-radius:99px;font-weight:800}
+.tabs .on{background:var(--pri);color:var(--onpri)}
+body,nav,.sb{background:var(--bg)}
+.post{padding:12px 0;border-bottom:1px solid var(--line)}
+.ph3{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pr{flex:1;min-width:0;display:flex;flex-direction:column}.pr small{color:var(--mute)}
+.bx{background:var(--card);border-radius:14px;padding:10px 12px}
+.bt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.bx.open .bt{display:block}
+.mo{color:var(--pri);font-weight:800;margin:4px 2px 0;font-size:14px}
+.pf{display:flex;align-items:center;gap:6px;margin-top:6px;color:var(--mute);font-weight:800}
+.hrt{font-size:24px;color:var(--mute)}.hrt.on{color:var(--bad)}
+.del{font-size:15px;color:var(--mute);padding:4px 8px}
+.post audio{width:100%;margin-top:6px}
+.f textarea{width:100%;border:0;background:none;outline:0;resize:none;font-size:17px;font-weight:600}
+.fab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;padding:13px 20px;border-radius:99px;background:var(--gold);color:#2A2100;font-weight:800;font-size:17px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.sh{font-size:13px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin:24px 4px 10px}
+.sw{width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw.on{background:var(--pri)}.sw.on i{transform:translateX(20px)}
+.chev{font-size:24px;color:var(--mute)}
+.ur{display:flex;align-items:center;gap:12px;padding:10px 0}
+.ur .t{flex:1;min-width:0}.ur small{color:var(--mute)}
+.fk{padding:9px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800}
+.fk.on{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+video,iframe.v{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000;margin-bottom:12px}
+.les{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:14px 16px;border-radius:16px;background:var(--card);border:2px solid var(--line);width:100%;margin-bottom:10px}
+.les small{color:var(--mute)}
+.st{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-size:20px;color:var(--mute);flex:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:2px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;white-space:nowrap;font-weight:800;color:var(--mute);padding:4px 0}
+nav button svg{display:block}.hi{color:var(--ink);padding:4px 6px}.ht{font-size:26px;font-weight:800}.sb{display:flex;gap:6px;align-items:center;padding:12px 14px;background:var(--card);border-radius:0 0 22px 22px}.si{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;padding:10px 14px;color:var(--mute)}.si input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:16px;color:var(--ink)}.mp{display:flex;flex-direction:column-reverse;align-items:center;gap:22px;padding:10px 0 30px}.ms{display:flex;flex-direction:column;align-items:center;gap:6px}.ms small{color:var(--mute);font-weight:800}.mn{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:800;background:var(--line);color:var(--mute);box-shadow:0 6px 0 rgba(0,0,0,.14)}.mn.done{background:var(--ok);color:#fff}.mn.cur{background:var(--gold);color:#2A2100;animation:pls 1.6s ease-in-out infinite}@keyframes pls{0%,100%{box-shadow:0 6px 0 rgba(0,0,0,.14),0 0 0 0 rgba(224,184,58,.55)}50%{box-shadow:0 6px 0 rgba(0,0,0,.14),0 0 0 14px rgba(224,184,58,0)}}.cr svg{vertical-align:-3px;margin-right:6px}nav .on{color:var(--pri)}
+#splash{position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden;background:#fff;--tw:min(50vw,190px);animation:sout .35s ease 3.1s forwards}
+.lg{display:flex;align-items:center;gap:18px}
+.sy{width:36px;height:36px;flex:none;animation:rise 1s cubic-bezier(.2,.7,.3,1) both}
+.sun{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 38%,#FFFDF2 0,#FFF0A8 18%,#FFD43B 48%,#FFA41B 82%,#F28C0F 100%);box-shadow:0 0 8px 2px rgba(255,170,30,.7),0 0 28px 8px rgba(255,190,70,.38);transform:translateX(calc(var(--tw)/2 + 9px));animation:sweep 1s cubic-bezier(.45,0,.55,1) 1s forwards}
+.sun::before{content:'';position:absolute;inset:-13px;border-radius:50%;background:repeating-conic-gradient(rgba(255,168,28,.6) 0 5deg,transparent 5deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 52%,#000 56%,transparent 74%);mask:radial-gradient(circle,transparent 52%,#000 56%,transparent 74%);animation:spin 6s linear infinite}
+.stx{width:var(--tw);font-size:calc(var(--tw)/8.4);font-weight:800;color:#0E3B2F;white-space:nowrap;clip-path:inset(0 100% 0 0);animation:rev 1.1s cubic-bezier(.45,0,.55,1) 1.6s forwards}
+@keyframes rise{from{transform:translateY(80vh)}to{transform:translateY(0)}}
+@keyframes sweep{to{transform:translateX(0)}}
+@keyframes rev{to{clip-path:inset(0 0 0 0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sout{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+
+.brand{font-size:15px;gap:8px}
+.mrow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;border-radius:18px;background:var(--card);border:2px solid var(--line)}
+.mrow.off{opacity:.5}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fff;font-size:18px;font-weight:800}
+.mt{flex:1;min-width:0;display:flex;flex-direction:column}.mt small{color:var(--mute);font-weight:600}
+.pcard{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--card);border:2px solid var(--line)}.pcard small{display:block;color:var(--mute)}
+.seg{display:flex;background:var(--card);border-radius:99px;border:2px solid var(--line);margin-bottom:14px;padding:3px}
+.seg button{flex:1;padding:10px;border-radius:99px;font-weight:800}.seg .on{background:var(--pri);color:var(--onpri)}
+.ctr{display:flex;justify-content:center;margin-bottom:14px}
+.ads{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:4px}
+.ad{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/5;border-radius:16px;overflow:hidden;background:var(--card)}
+.ad img{width:100%;height:100%;object-fit:cover;display:block}
+.ad.ph{display:grid;place-items:center;border:2px dashed var(--line);color:var(--mute);font-size:13px;text-align:center;padding:8px;flex:none;width:100%}
+.adr{position:relative;aspect-ratio:16/5;border-radius:14px;overflow:hidden;margin-bottom:10px}.adr img{width:100%;height:100%;object-fit:cover;display:block}
+.adr .del{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;width:30px;height:30px;padding:0}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.hc{position:relative;overflow:hidden;text-align:left;border-radius:24px;padding:16px;min-height:178px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;box-shadow:0 10px 22px rgba(14,59,47,.22)}
+.hc::after{content:'';position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.15)}
+.hc::before{content:'';position:absolute;left:-26px;bottom:-40px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.09)}
+.hc svg{position:absolute;top:16px;left:16px;z-index:1}
+.hc b{font-size:19px;line-height:1.2;position:relative;z-index:1}.hc small{opacity:.88;font-weight:600;margin-top:3px;position:relative;z-index:1}
+.hgr{background:linear-gradient(150deg,#34B68A,#0E3B2F)}
+.hye{background:linear-gradient(150deg,#F7D45E,#D98E14);color:#2A2100}
+.vw{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin-bottom:10px}
+.vw video,.vw iframe{width:100%;height:100%;aspect-ratio:auto;border:0;display:block;margin:0;border-radius:0}
+.vw:fullscreen{aspect-ratio:auto;border-radius:0}
+.dsc{background:var(--card);border-radius:14px;padding:12px 14px;margin:10px 0 14px;overflow-wrap:anywhere}
+.tg{color:var(--mute);font-weight:600}
+
+/* profil */
+.ps{gap:14px}.pn{margin-bottom:8px}
+.pc{gap:6px}
+.pc>*{flex:1;min-width:0;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:5px 2px;text-align:center}
+.pc b{font-size:17px}.pc small{font-size:11px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.pl{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;min-width:0}
+.pli{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.plt{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.plt b{font-size:16px}.plt small{font-size:12px;color:var(--mute)}
+/* Duolingo uslubi */
+.cta,.sec,.mrow,.opt,.hc,.fab,.lang,.fk,.les{transition:transform .08s,box-shadow .08s,border-bottom-width .08s}
+.cta{border-radius:16px;box-shadow:0 5px 0 #B8900F}
+.cta:active,.fab:active{transform:translateY(4px);box-shadow:0 1px 0 #B8900F}
+.fab{box-shadow:0 5px 0 #B8900F}
+.sec,.mrow,.opt,.les,.lang,.gb,.gc,.stat,.rows,.pcard,.bd,.f,.chip{border-bottom-width:4px}
+.sec,.opt,.lang,.les{border-radius:16px}
+.lang{border-radius:99px}
+.sec:active,.mrow:active,.opt:active,.les:active{transform:translateY(2px);border-bottom-width:2px}
+.mrow,.gc,.pcard{border-radius:20px}
+.f{border-radius:16px}.f:focus-within{border-color:var(--pri)}
+.lang.on,.gb.on{border-bottom-color:color-mix(in srgb,var(--pri) 60%,#000)}
+.ic{box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.av{box-shadow:0 4px 0 rgba(0,0,0,.22)}
+.bar{height:16px}
+.bar i{position:relative;background:var(--ok)}
+.bar i::after{content:'';position:absolute;left:8px;right:8px;top:3px;height:4px;border-radius:99px;background:rgba(255,255,255,.35)}
+.hc{box-shadow:0 6px 0 rgba(0,0,0,.28)}
+.hc:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+nav button{margin:0 2px;border-radius:14px;border:2px solid transparent}
+nav button.on{background:color-mix(in srgb,var(--pri) 14%,transparent);border-color:color-mix(in srgb,var(--pri) 55%,transparent)}
+.mn{box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.mn.done{box-shadow:0 6px 0 #146B43}
+.chart i{background:var(--ok);border-radius:8px 8px 4px 4px}
+.fb{border-radius:16px}
+.pwi{display:flex;align-items:center;gap:8px}.pwi input{flex:1;min-width:0}.pk{font-size:24px;font-weight:800;flex:none}
+.szc{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:10px 14px;border-radius:18px;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;text-align:left;transition:transform .08s,border-bottom-width .08s}
+.szc:active,.sc:active{transform:translateY(2px);border-bottom-width:2px}
+.szi{width:40px;height:40px;border-radius:12px;background:#7A4FD6;color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.szc .mt b{font-size:17px}
+.sc{width:100%;text-align:left;border-bottom-width:4px}.sc .mt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lvp{flex:none;border-radius:12px;padding:6px 10px;font-weight:800;background:color-mix(in srgb,#7A4FD6 18%,transparent);color:#8B6BE8}
+.szk{flex-direction:column;align-items:flex-start;justify-content:space-between;aspect-ratio:1/1;margin-top:0;padding:14px;border-radius:22px}
+.szk .szi{width:48px;height:48px;border-radius:14px}.szk b{font-size:18px}
+.shb{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
+.shs{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--bg,var(--card));border-radius:28px 28px 0 0;padding:12px 20px calc(24px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+.shh{width:44px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 16px}
+.shs h2{font-size:24px;margin:0 0 8px}
+.lvg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.lvb{padding:14px 6px;border-radius:99px;font-size:20px;font-weight:800;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;transition:transform .08s,border-bottom-width .08s}
+.lvb:active{transform:translateY(2px);border-bottom-width:2px}
+.lvb.on{background:#6D55D0;color:#fff;border-color:#6D55D0;border-bottom-color:#4B3A9E}
+.szk{aspect-ratio:auto;width:auto;justify-self:start;justify-content:flex-start;gap:10px;padding:12px 16px 12px 12px}
+.szk .szi{width:60px;height:60px;border-radius:18px}.szk .szi svg{width:36px;height:36px}
+/* soʻzlashuv: home tugmasi + online suhbat */
+.szc.szk{width:116px;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;padding:12px 8px 10px;text-align:center}
+.szc.szk b{display:block;font-size:16px;line-height:1.1;color:var(--ink)}
+.szk .szi{width:60px;height:60px}
+.vcb{position:fixed;left:0;right:0;margin:0 auto;width:calc(100% - 36px);max-width:484px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.cl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:36px}
+.pul{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;color:var(--pri);background:color-mix(in srgb,var(--pri) 18%,transparent);animation:pul 1.4s ease-in-out infinite;margin-bottom:8px}
+@keyframes pul{50%{transform:scale(1.14);opacity:.6}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true" onclick="this.style.display='none'"><div class="lg"><div class="sy"><div class="sun"></div></div><div class="stx">Imaan Academy</div></div></div>
+<div id="app"></div>
+<script>
+// === SOZLAMA: umumiy baza (Firebase Realtime Database havolasi). Bo'sh qolsa faqat shu telefonda ishlaydi ===
+var CLOUD='https://imaan-academy-f7a9d-default-rtdb.firebaseio.com',ADMIN_CODE='Imaan 2234';
+function cl(){return CLOUD.replace(/\/+$/,'')}
+function pushC(){if(!CLOUD||!U||!U.ad)return;try{fetch(cl()+'/shared.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({vids:DB.vids,qs:DB.qs,langs:DB.langs,ads:DB.ads,levels:DB.levels})}).catch(function(){})}catch(e){}}
+function pullC(){if(!CLOUD)return;try{fetch(cl()+'/shared.json').then(function(r){return r.json()}).then(function(d){if(d&&d.error)return;if(!d){pushC();return}var ch=false;['vids','qs','langs','ads','levels'].forEach(function(k){var n=d[k]||[];if(JSON.stringify(n)!==JSON.stringify(DB[k])){DB[k]=n;ch=true}});if(ch){sv();if(['home','free','flang','qlang','spk','splv','mis','games','comm'].indexOf(view)>=0)render()}}).catch(function(){})}catch(e){}}
+function getAdm(){if(ADMIN_CODE&&val('ac').replace(/\s/g,'').toLowerCase()===ADMIN_CODE.replace(/\s/g,'').toLowerCase()){U.ad=true;sv();render()}else ee("Kod noto'g'ri")}
+var STAR='<svg viewBox="0 0 24 24" width="26" height="26"><rect x="5" y="5" width="14" height="14" fill="#E0B83A"/><rect x="5" y="5" width="14" height="14" fill="#E0B83A" transform="rotate(45 12 12)"/></svg>';
+var STAR2=STAR.replace(/26/g,'20');
+var COLS=['#0E7C5A','#B8860B','#2D6CDF','#7A4FD6','#C2410C','#0F766E','#BE185D','#4D7C0F'];
+var ACTS=['Ishlayman','Universitetda oʻqiyman','Kollej/litseyda oʻqiyman','Maktabda oʻqiyman'];
+var OKM=['Barakalla!','Ajoyib!','Zoʻr, toʻgʻri!','Juda yaxshi!','Aynan shunday!','Aqlli bola!'];
+var BADM=['Afsus, xato.','Yaqinroq edi, davom eting!','Xato, lekin oʻrganamiz.','Hechqisi yoʻq, keyingisi sizniki!'];
+var DB={users:[],posts:[],vids:[],qs:[],langs:[],ads:[],levels:[]},U=null,CV=0,view='auth',mode='login',q=null,ptab='m',ctab='f',G=0,newCode='',VU=0,BK='comm',FV={id:0,tab:'fers'},ptxt='',pend='',recing=false,MR=null,RT=0,psq='',AC=null,micFail=false,ML='',SQ='',CL='',PL='',MT='p',ME=false,FL='',ADI='',VF=true;
+
+function sysT(){try{return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){return 'light'}}
+function getTheme(){var t;try{t=localStorage.getItem('imaan_theme')}catch(e){}return (t=='light'||t=='dark')?t:sysT()}
+function applyTheme(){var d=document.documentElement;if(!d)return;d.setAttribute('data-theme',getTheme())}
+function setTheme(t){try{localStorage.setItem('imaan_theme',t)}catch(e){}applyTheme();render()}
+function ld(){applyTheme();try{var r=localStorage.getItem('imaan_db2');if(r)DB=JSON.parse(r);if(!DB.posts)DB.posts=[];if(!DB.vids)DB.vids=[];if(!DB.qs)DB.qs=[];if(!DB.langs)DB.langs=[];if(!DB.ads)DB.ads=[];if(!DB.levels)DB.levels=[];var s=localStorage.getItem('imaan_s2');if(s)U=DB.users.filter(function(u){return u.id==s})[0]||null}catch(e){}if(U)view='home'}
+function sv(){try{localStorage.setItem('imaan_db2',JSON.stringify(DB));localStorage.setItem('imaan_s2',U?U.id:'');try{syncSoon()}catch(e){}return true}catch(e){return false}}
+function h(s){var x=5381;s=String(s);for(var i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return x.toString(36)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(i){return document.getElementById(i)}
+function val(i){return $(i)?$(i).value.trim():''}
+function day(d){return d.toISOString().slice(0,10)}
+function uid(){return Date.now()*1000+Math.floor(Math.random()*1000)}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function mkCode(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<8;i++){s+=c[Math.floor(Math.random()*c.length)];if(i==3)s+='-'}return s}
+function mkId(){var id;do{id=Math.floor(1000000+Math.random()*9000000)}while(DB.users.some(function(u){return u.id===id}));return id}
+function ux(id){return DB.users.filter(function(u){return u.id==id})[0]}
+function ago(ts){var m=Math.floor((Date.now()-ts)/6e4);if(m<1)return 'hozir';if(m<60)return m+' daqiqa oldin';var hh=Math.floor(m/60);if(hh<24)return hh+' soat oldin';return Math.floor(hh/24)+' kun oldin'}
+function cnt(id){return DB.users.filter(function(x){return x.fl.indexOf(id)>=0}).length}
+function gIc(g,s){s=s||34;return g==1?'<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="currentColor"><circle cx="12" cy="6.5" r="3.5"/><rect x="6" y="11.5" width="12" height="10" rx="4"/></svg>':'<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="currentColor"><circle cx="12" cy="6.5" r="3.5"/><path d="M12 11.5c3 0 5 1 6 3.5l2.5 6.5h-17L6 15c1-2.5 3-3.5 6-3.5z"/></svg>'}
+function av(u,s){return '<div class="av" style="width:'+s+'px;height:'+s+'px;font-size:'+Math.round(s*.45)+'px;background:'+u.col+'">'+esc(u.name.charAt(0).toUpperCase())+'</div>'}
+function fld(id,lb,v,t,x){return '<label class="f"><small>'+lb+'</small><input id="'+id+'" type="'+(t||'text')+'" value="'+esc(v)+'" '+(x||'')+'></label>'}
+function pwf(id,lb){return '<label class="f"><small>'+lb+'</small><div class="pwi"><input id="'+id+'" type="password" oninput="chkP()"><span id="pk" class="pk"></span></div></label>'}
+function chkP(){var e=$('pk'),p=val('pw');if(!e)return;if(!p){e.className='pk';e.textContent='';return}var ok;if(mode=='login'){var u=fu(val('un'));ok=!!u&&u.ph===h(p)}else ok=p.length>=6;e.className='pk '+(ok?'okk':'err');e.textContent=ok?'\u2713':'\u2717'}
+function actSel(v){return '<label class="f"><small>Faoliyat turi</small><select id="act">'+ACTS.map(function(a){return '<option'+(a===v?' selected':'')+'>'+a+'</option>'}).join('')+'</select></label>'}
+function gBtns(){return '<div class="gs"><button class="gb'+(G==1?' on':'')+'" id="g1" aria-label="Bola" onclick="setG(1)">'+gIc(1,38)+'</button><button class="gb'+(G==2?' on':'')+'" id="g2" aria-label="Qiz" onclick="setG(2)">'+gIc(2,38)+'</button></div>'}
+function setG(n){G=n;$('g1').className='gb'+(n==1?' on':'');$('g2').className='gb'+(n==2?' on':'')}
+function ee(t,i){var e=$(i||'er');if(e){e.className='msg err';e.textContent=t}}
+
+// sound
+function snd(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;(ok?[[523,0],[784,.13]]:[[220,0],[150,.15]]).forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type=ok?'sine':'sawtooth';o.frequency.value=n[0];o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.2,t+n[1]);g.gain.exponentialRampToValueAtTime(.001,t+n[1]+.28);o.start(t+n[1]);o.stop(t+n[1]+.3)});if(!ok&&navigator.vibrate)navigator.vibrate(120)}catch(e){}}
+
+// username
+function taken(n,ex){n=n.toLowerCase();return DB.users.some(function(u){return u.un.toLowerCase()===n&&u.id!==ex})}
+function uIn(el,ex){el.value='@'+el.value.replace(/@/g,'');chkU(ex)}
+function chkU(ex){var n=val('un').replace(/^@/,''),m=$('um');if(!m)return false;
+ if(!n){m.className='msg';m.textContent='';return false}
+ if(!/^[A-Za-z0-9_]{3,20}$/.test(n)){m.className='msg err';m.textContent='3–20 ta harf, raqam yoki _ boʻlsin';return false}
+ if(taken(n,ex)){m.className='msg err';m.textContent='Bu nom band, boshqa nom qoʻying';return false}
+ m.className='msg okk';m.textContent='Bu nom boʻsh';return true}
+
+// auth
+var AT=' oninput="this.value=\'@\'+this.value.replace(/@/g,\'\');chkP()"';
+function authV(){var hd='<header><div class="brand">'+STAR+'Imaan Academy</div></header><main>';
+ if(mode=='login')return hd+'<h1>Kirish</h1>'+fld('un','Username','@','text',AT)+pwf('pw','Parol')+'<div class="msg" id="er"></div><button class="cta" onclick="doLogin()">Kirish</button><button class="link" onclick="mode=\'reg\';G=0;render()">Roʻyxatdan oʻtish</button><button class="link" onclick="mode=\'rec\';render()">Parolni unutdim</button></main>';
+ if(mode=='reg')return hd+'<h1>Roʻyxatdan oʻtish</h1>'+fld('nm','Ism','')+fld('un','Username','@','text','oninput="uIn(this,0)"')+'<div class="msg" id="um"></div>'+pwf('pw','Parol (kamida 6 ta belgi)')+fld('age','Yosh','','number')+actSel('')+gBtns()+'<div class="msg" id="er"></div><button class="cta" onclick="doReg()">Roʻyxatdan oʻtish</button><button class="link" onclick="mode=\'login\';render()">Akkauntim bor</button></main>';
+ return hd+'<h1>Parolni tiklash</h1><p class="mute">Roʻyxatdan oʻtganda berilgan tiklash kodini kiriting.</p>'+fld('un','Username','@','text',AT)+fld('rc','Tiklash kodi','')+pwf('pw','Yangi parol')+'<div class="msg" id="er"></div><button class="cta" onclick="doRec()">Parolni yangilash</button><button class="link" onclick="mode=\'login\';render()">Orqaga</button></main>'}
+function fu(n){n=n.replace(/^@/,'').toLowerCase();return DB.users.filter(function(u){return u.un.toLowerCase()===n})[0]}
+function doLogin(){var un=val('un'),pw=val('pw');var f=function(){var u=fu(un);if(!u||u.ph!==h(pw))return ee('Username yoki parol notoʻgʻri');U=u;sv();view='home';render();pullUP()};if(!CLOUD)return f();ee('Tekshirilmoqda...');pullUP().then(f,f)}
+function doReg(){if(!CLOUD)return doReg0();ee('Tekshirilmoqda...');pullUP().then(doReg0,doReg0)}
+function doReg0(){var nm=val('nm'),age=+val('age'),pw=val('pw');
+ if(!nm)return ee('Ismingizni yozing');
+ if(!chkU(0))return ee('Username toʻgʻri emas yoki band');
+ if(pw.length<6)return ee('Parol kamida 6 ta belgi boʻlsin');
+ if(!(age>=5&&age<=99))return ee('Yoshni toʻgʻri kiriting');
+ if(!G)return ee('Jinsni tanlang');
+ newCode=mkCode();
+ U={id:mkId(),name:nm,un:val('un').replace(/^@/,''),ph:h(pw),age:age,act:val('act'),g:G,col:rnd(COLS),rc:h(newCode),xp:0,streak:0,rec:0,last:'',qz:0,ok:0,log:{},fl:[],ad:!CLOUD&&DB.users.length==0,jy:new Date().getFullYear(),ar:{c:'',r:'',d:'',m:''}};
+ DB.users.push(U);sv();view='code';render()}
+function doRec(){if(!CLOUD)return doRec0();ee('Tekshirilmoqda...');pullUP().then(doRec0,doRec0)}
+function doRec0(){var u=fu(val('un'));if(!u||u.rc!==h(val('rc').toUpperCase()))return ee('Username yoki kod notoʻgʻri');if(val('pw').length<6)return ee('Yangi parol kamida 6 ta belgi boʻlsin');
+ newCode=mkCode();u.ph=h(val('pw'));u.rc=h(newCode);U=u;sv();view='code';render()}
+function codeV(){return '<header><div class="brand">'+STAR+'Imaan Academy</div></header><main class="center"><h1>Tiklash kodingiz</h1><p class="mute">Parolni unutsangiz, shu kod kerak boʻladi. Hozir yozib oling, u boshqa koʻrsatilmaydi.</p><div class="code">'+newCode+'</div><p class="mute">Sizning ID raqamingiz: '+U.id+'</p><button class="cta" onclick="newCode=\'\';view=\'home\';render()">Yozib oldim</button></main>'}
+function logout(){U=null;sv();mode='login';view='auth';render()}
+
+// shell
+function hdr(){return '<header><div class="brand">'+STAR2+'Imaan Academy</div><div><span class="chip">🔥 '+U.streak+'</span><span class="chip">⭐ '+U.xp+'</span></div></header>'}
+var NI={
+ home:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 3 2.5 11.5h2.7V20a1 1 0 0 0 1 1h4v-6h3.6v6h4a1 1 0 0 0 1-1v-8.5h2.7z"/></svg>',
+ comm:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><circle cx="8" cy="10.5" r="1.3" fill="var(--card)"/><circle cx="12" cy="10.5" r="1.3" fill="var(--card)"/><circle cx="16" cy="10.5" r="1.3" fill="var(--card)"/></svg>',
+ games:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M7 7h10a5 5 0 0 1 4.9 4l.9 4.6a2.6 2.6 0 0 1-4.5 2.2L16.5 16h-9l-1.8 1.8a2.6 2.6 0 0 1-4.5-2.2L2.1 11A5 5 0 0 1 7 7z"/><path d="M8 9.5v1.5H6.5v1.5H8V14h1.5v-1.5H11V11H9.5V9.5z" fill="var(--card)"/><circle cx="15.5" cy="10.5" r="1.1" fill="var(--card)"/><circle cx="18" cy="12.5" r="1.1" fill="var(--card)"/></svg>',
+ mis:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/><circle cx="12" cy="12" r="2.6"/></svg>',
+ profile:'<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>'};
+var SI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+var CK='<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function hd2(t,r){return '<header><div class="ht">'+t+'</div>'+(r||'')+'</header>'}
+var MIC='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0h-2a5 5 0 0 1-10 0z"/><rect x="11" y="18" width="2" height="4"/></svg>';
+function nav(){var t=[['home',NI.home,'Asosiy'],['comm',NI.comm,'Hamjamiyat'],['mis',NI.mis,'Missiyalar'],['games',NI.games,'Oʻyinlar'],['profile',NI.profile,'Profil']];
+ return '<nav>'+t.map(function(x){var on=view==x[0]||(x[0]=='comm'&&view=='uprof')||(x[0]=='home'&&['free','flang','vid','qlang','spk','splv'].indexOf(view)>=0)||(x[0]=='profile'&&(view=='follows'||/^(set|myp|admin|ad.)$/.test(view)));return '<button class="'+(on?'on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+x[2]+'</button>'}).join('')+'</nav>'}
+
+
+// home + games + quiz
+function fmt(m){m=Math.round(m||0);return m<60?m+' min':Math.floor(m/60)+' soat '+(m%60)+' min'}
+function bk(v,t){return '<div class="pt"><button class="back" onclick="go(\''+v+'\')">‹</button><h1 style="font-size:22px">'+t+'</h1><span></span></div>'}
+var CK2=CK.replace(/34/g,'24');
+var ILL={
+ play:'<svg width="58" height="58" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="rgba(255,255,255,.2)"/><circle cx="28" cy="28" r="19" fill="#fff"/><path d="M23 19.5v17l14-8.5z" fill="#0E3B2F"/></svg>',
+ q:'<svg width="58" height="58" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="rgba(42,33,0,.12)"/><circle cx="28" cy="28" r="19" fill="#fff"/><path d="M22.5 24a5.5 5.5 0 1 1 8.2 4.8c-1.6.9-2.7 1.9-2.7 3.7" fill="none" stroke="#B87400" stroke-width="3.4" stroke-linecap="round"/><circle cx="28" cy="39" r="2.2" fill="#B87400"/></svg>'};
+var ICO={
+ user:['<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>','#2D6CDF'],
+ admin:['<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>','#7A4FD6'],
+ video:['<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="2.5" y="5" width="13" height="14" rx="3"/><path d="M17 10l5-3v10l-5-3z"/></svg>','#0E7C5A'],
+ quest:['<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4"/><circle cx="12" cy="18" r=".7" fill="currentColor"/></svg>','#C2410C'],
+ ad:['<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2" fill="#BE185D"/><path d="M4 18l5-5 4 4 3-3 4 4z" fill="#BE185D"/></svg>','#BE185D'],
+ lang:['<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>','#0F766E']};
+function mrow(ic,t,sub,fn){return '<button class="mrow" onclick="'+fn+'"><span class="ic" style="background:'+ic[1]+'">'+ic[0]+'</span><span class="mt"><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="chev">›</span></button>'}
+function lcol(l){var x=0;for(var i=0;i<l.length;i++)x+=l.charCodeAt(i);return COLS[x%COLS.length]}
+function lrow(l,sub,fn,off){return '<button class="mrow'+(off?' off':'')+'" data-l="'+esc(l)+'"'+(off?' disabled':' onclick="'+fn+'"')+'><span class="ic" style="background:'+lcol(l)+'">'+esc(l.slice(0,2).toUpperCase())+'</span><span class="mt"><b>'+esc(l)+'</b><small>'+sub+'</small></span><span class="chev">›</span></button>'}
+function langsAll(){var o=DB.langs.slice();DB.qs.concat(DB.vids).forEach(function(x){var l=x.l;if(l&&l!=='Umumiy'&&o.indexOf(l)<0)o.push(l)});return o}
+var SMS='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><circle cx="8" cy="11" r="1.4" fill="#7A4FD6"/><circle cx="12" cy="11" r="1.4" fill="#7A4FD6"/><circle cx="16" cy="11" r="1.4" fill="#7A4FD6"/></svg>';
+ICO.lvl=['<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="3" y="14" width="4.5" height="7" rx="1.2"/><rect x="9.8" y="9" width="4.5" height="12" rx="1.2"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2"/></svg>','#7A4FD6'];
+var SHL=false;
+function shLv(v){SHL=v;render()}
+function pickLv(i){U.lv=DB.levels[i];sv();SHL=false;render()}
+function spk(){var c=DB.levels.indexOf(U.lv)>=0?U.lv:'';return '<main>'+bk('home','Soʻzlashuv')+'<button class="pcard sc" onclick="shLv(true)">'+av(U,52)+'<div class="mt"><b>'+esc(U.name)+'</b><small>'+(c?'Darajangizdagi suhbatdosh bilan soʻzlashing':'Darajangizni tanlang')+'</small></div><span class="lvp">'+(c?esc(c):'Tanlang')+'</span></button><p class="mute center" style="margin-top:14px">Tasodifiy online odam bilan mikrofonda soʻzlashasiz</p></main><button class="cta vcb" onclick="vcStart()">Soʻzlashish</button>'+(SHL?'<div class="shb" onclick="shLv(false)"></div><div class="shs"><div class="shh"></div><h2>Darajangizni tanlang</h2><p class="mute">Darajangizdagi suhbatdosh bilan soʻzlashish uchun darajani tanlang.</p>'+(DB.levels.length?'<div class="lvg">'+DB.levels.map(function(l,i){return '<button class="lvb'+(l===c?' on':'')+'" onclick="pickLv('+i+')">'+esc(l)+'</button>'}).join('')+'</div>':'<p class="mute center">Hozircha daraja yoʻq. Darajalarni admin qoʻshadi.</p>')+'</div>':'')}
+function splv(){var c=U.lv;return '<main>'+bk('spk','Darajangizni tanlang')+(DB.levels.length?DB.levels.map(function(l,i){return lrow(l,l===c?'Tanlangan \u2713':'','setLv('+i+')')}).join(''):'<p class="mute center">Hozircha daraja yoʻq. Darajalarni admin qoʻshadi.</p>')+'</main>'}
+function setLv(i){U.lv=DB.levels[i];sv();go('spk')}
+function adlvV(){if(!U.ad)return home();return '<main>'+bk('admin','Daraja qoʻshish')+fld('lvn','Daraja nomi (masalan: A1)','')+'<div class="msg" id="er"></div><button class="cta" onclick="addLv()">Daraja qoʻshish</button><div class="sh">Qoʻshilganlar</div>'+(DB.levels.length?'<div class="rows">'+DB.levels.map(function(l,i){return '<div class="row"><b>'+esc(l)+'</b><button class="del" onclick="delLv('+i+')">\u2715</button></div>'}).join('')+'</div>':'<p class="mute">Hozircha yoʻq</p>')+'</main>'}
+function addLv(){var n=val('lvn');if(!n)return ee('Daraja nomini yozing');if(DB.levels.some(function(x){return x.toLowerCase()===n.toLowerCase()}))return ee('Bu daraja allaqachon bor');DB.levels.push(n);sv();pushC();render()}
+function delLv(i){DB.levels.splice(i,1);sv();pushC();render()}
+function home(){var ad=DB.ads.length?'<div class="ads">'+DB.ads.map(function(a){return '<div class="ad"><img src="'+a.img+'" alt=""></div>'}).join('')+'</div>':(U.ad?'<div class="ad ph">Reklama joyi. Sozlamalar › Admin panel › Reklama qoʻshish</div>':'');
+ return hdr()+'<main style="padding-top:6px"><h1>Salom, '+esc(U.name.split(' ')[0])+'!</h1>'+ad+'<div class="hg"><button class="hc hgr" onclick="go(\'free\')">'+ILL.play+'<b>Video darslar</b><small>Video darsliklar</small></button><button class="hc hye" onclick="go(\'qlang\')">'+ILL.q+'<b>Tillardan savol</b><small>Bilimingizni sinang</small></button></div><div class="hg" style="margin-top:12px"><button class="szc szk" onclick="go(\'spk\')"><span class="szi">'+SMS+'</span><b>Soʻzlashuv</b></button></div></main>'}
+function nFree(l){return DB.vids.filter(function(v){return v.f!==false&&(v.l||'Umumiy')===l})}
+function freeV(){return '<main>'+bk('home','Video darslar')+'<p class="mute">Tilni tanlang</p>'+(langsAll().length?'':'<p class="mute center">Hozircha til yoʻq. Tillarni admin qoʻshadi.</p>')+langsAll().map(function(l){return lrow(l,nFree(l).length+' ta darslik',"FL=this.dataset.l;go('flang')")}).join('')+'</main>'}
+function flangV(){var l=FL,a=nFree(l),d=U.vd||{};return '<main>'+bk('free',esc(l))+(a.length?a.map(function(v,i){return '<button class="mrow" onclick="openV('+v.id+')"><span class="ic" style="background:'+lcol(l)+'">'+(d[v.id]?CK2:(i+1))+'</span><span class="mt"><b>'+esc(v.t)+'</b><small>'+v.m+' min</small></span><span class="chev">›</span></button>'}).join(''):'<div class="gc"><h2>Hozircha darslik yoʻq</h2><p class="mute">Bu tilga darsliklarni admin qoʻshadi.</p></div>')+'</main>'}
+function openV(id){var v=DB.vids.filter(function(x){return x.id==id})[0];if(!v)return;CV=id;FL=v.l||'Umumiy';go('vid')}
+function ytE(u){var m=u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);return m?'https://www.youtube.com/embed/'+m[1]+'?rel=0':u}
+function vidV(){var v=DB.vids.filter(function(x){return x.id==CV})[0];if(!v)return home();var d=(U.vd||{})[v.id],m=/youtube|youtu\.be/.test(v.u)?ytE(v.u):v.u,p=/mediadelivery|youtube/.test(m)?'<iframe src="'+esc(m)+'" allowfullscreen allow="autoplay;fullscreen;picture-in-picture"></iframe>':'<video controls playsinline src="'+esc(m)+'"></video>';
+ return '<main>'+bk('flang',esc(v.l||'Umumiy'))+'<div class="vw" id="vw">'+p+'</div><button class="sec" style="margin:0 0 6px" onclick="fsV()">Toʻliq ekran (gorizontal)</button><h2>'+esc(v.t)+'</h2><p class="mute">'+v.m+' min</p>'+(v.d?'<div class="dsc">'+esc(v.d).replace(/\n/g,'<br>')+'</div>':'')+(d?'<div class="fb good">Tugatilgan ✓</div>':'<button class="cta" onclick="finV('+v.id+')">Darsni tugatdim</button>')+'</main>'}
+function fsV(){var e=$('vw');if(!e)return;var f=e.requestFullscreen||e.webkitRequestFullscreen;if(!f)return;try{var r=f.call(e),lk=function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(x){}};if(r&&r.then)r.then(lk);else lk()}catch(x){}}
+function finV(id){var v=DB.vids.filter(function(x){return x.id==id})[0];if(!v)return;U.vd=U.vd||{};if(U.vd[id])return;U.vd[id]=1;U.vt=(U.vt||0)+v.m;sv();render()}
+function qlangV(){return '<main>'+bk('home','Tillardan savol')+'<p class="mute">Tilni tanlang</p>'+(langsAll().length?'':'<p class="mute center">Hozircha til yoʻq. Tillarni admin qoʻshadi.</p>')+langsAll().map(function(l){var n=DB.qs.filter(function(x){return (x.l||'Umumiy')===l}).length;return lrow(l,n?n+' ta savol':'Tez orada!','startL(this.dataset.l)',!n)}).join('')+'</main>'}
+function startL(l){var ch=DB.qs.filter(function(x){return (x.l||'Umumiy')===l});if(!ch.length)return;q={i:0,ok:0,p:null,m:'',lang:l,it:shuffle(ch).slice(0,10).map(mk4)};view='quiz';render()}
+// admin
+function adminV(){if(!U.ad)return home();return '<main>'+bk('set','Admin panel')+mrow(ICO.video,'Video darslik qoʻshish',DB.vids.length+' ta',"go('adv')")+mrow(ICO.quest,'Savollar qoʻshish',DB.qs.length+' ta',"go('adq')")+mrow(ICO.ad,'Reklama qoʻshish',DB.ads.length+' ta',"go('ada')")+mrow(ICO.lang,'Til qoʻshish',DB.langs.length+' ta',"go('adl')")+mrow(ICO.lvl,'Daraja qoʻshish',DB.levels.length+' ta',"go('adlv')")+'</main>'}
+function lsel(id){return '<label class="f"><small>Til</small><select id="'+id+'">'+(langsAll().map(function(l){return '<option>'+esc(l)+'</option>'}).join('')||'<option value="">Avval til qoʻshing</option>')+'</select></label>'}
+function drows(a,fn,tx){return a.length?'<div class="rows">'+a.map(function(x){return '<div class="row"><b>'+tx(x)+'</b><button class="del" onclick="'+fn+'('+x.id+')">✕</button></div>'}).join('')+'</div>':'<p class="mute">Hozircha yoʻq</p>'}
+function advV(){if(!U.ad)return home();VF=true;return '<main>'+bk('admin','Video darslik qoʻshish')+lsel('vl')+fld('vt','Darslik nomi (masalan: 0 dan, 1-darslik)','')+fld('vu','Video havolasi (mp4, Bunny yoki YouTube)','')+fld('vm','Davomiyligi (daqiqa)','','number')+'<label class="f"><small>Tavsif</small><textarea id="vd" rows="3" placeholder="Darslik haqida qisqacha"></textarea></label><div class="rows"><div class="row" onclick="VF=!VF;this.querySelector(\'.sw\').classList.toggle(\'on\')"><b>Tekin darslik</b><span class="sw on"><i></i></span></div></div><p class="mute">Oʻchirilsa pro darslik boʻladi (hozircha koʻrinmaydi).</p><div class="msg" id="er"></div><button class="cta" onclick="addV()">Video qoʻshish</button><div class="sh">Qoʻshilganlar</div>'+drows(DB.vids,'delV',function(v){return esc(v.t)+' <small class="tg">'+esc(v.l||'Umumiy')+(v.f===false?' • pro':'')+'</small>'})+'</main>'}
+function addV(){var t=val('vt'),u=val('vu'),m=+val('vm');if(!val('vl'))return ee('Avval Admin panelda til qoʻshing');if(!t||!u||!(m>0))return ee('Nomi, havolasi va davomiyligini kiriting');DB.vids.push({id:uid(),l:val('vl'),t:t,u:u,m:m,d:val('vd'),f:VF});sv();pushC();render()}
+function delV(id){DB.vids=DB.vids.filter(function(x){return x.id!=id});sv();pushC();render()}
+function adqV(){if(!U.ad)return home();return '<main>'+bk('admin','Savollar qoʻshish')+lsel('ql')+fld('qq','Savol','')+fld('qa','Toʻgʻri javob','')+fld('q1','Notoʻgʻri javob 1','')+fld('q2','Notoʻgʻri javob 2','')+fld('q3','Notoʻgʻri javob 3','')+'<div class="msg" id="er"></div><button class="cta" onclick="addQ()">Savol qoʻshish</button><div class="sh">Qoʻshilganlar</div>'+drows(DB.qs,'delQ',function(x){return esc(x.q)+' <small class="tg">'+esc(x.l||'Umumiy')+'</small>'})+'</main>'}
+function addQ(){var ql=val('ql'),qq=val('qq'),a=val('qa'),w=[val('q1'),val('q2'),val('q3')];if(!ql)return ee('Avval Admin panelda til qoʻshing');if(!qq||!a||w.some(function(x){return !x}))return ee('Savol va 4 ta javobni toʻldiring');
+ var all=[a].concat(w).map(function(x){return x.toLowerCase()});if(all.some(function(x,i){return all.indexOf(x)!=i}))return ee('Javoblar bir-biridan farq qilsin');
+ DB.qs.push({id:uid(),l:ql,q:qq,a:a,w:w});sv();pushC();render()}
+function delQ(id){DB.qs=DB.qs.filter(function(x){return x.id!=id});sv();pushC();render()}
+function adaV(){if(!U.ad)return home();ADI='';return '<main>'+bk('admin','Reklama qoʻshish')+'<p class="mute">Reklama faqat rasm boʻladi. Keng rasm yaxshi (16:5).</p><label class="cta" style="display:block;position:relative;text-align:center;margin:0 0 10px">Galereyadan rasm tanlash<input type="file" id="adf" accept="image/*" onchange="pickImg(this)" style="position:absolute;inset:0;width:100%;height:100%;opacity:0"></label><div id="adp" class="ad ph">Rasm tanlanmagan</div><div class="msg" id="er"></div><button class="cta" onclick="addA()">Reklama qoʻshish</button><div class="sh">Qoʻshilganlar</div>'+(DB.ads.length?DB.ads.map(function(a){return '<div class="adr"><img src="'+a.img+'" alt=""><button class="del" onclick="delA('+a.id+')">✕</button></div>'}).join(''):'<p class="mute">Hozircha reklama yoʻq</p>')+'</main>'}
+function pickImg(el){var f=el.files&&el.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var w=Math.min(900,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);ADI=c.toDataURL('image/jpeg',.72);var p=$('adp');if(p){p.className='ad';p.innerHTML='<img src="'+ADI+'" alt="">'}};im.onerror=function(){ee('Rasm ochilmadi')};im.src=fr.result};fr.readAsDataURL(f)}
+function addA(){if(!ADI)return ee('Avval rasm tanlang');DB.ads.push({id:uid(),img:ADI});if(!sv()){DB.ads.pop();return ee('Xotira toʻldi, kichikroq rasm tanlang')}ADI='';pushC();render()}
+function delA(id){DB.ads=DB.ads.filter(function(x){return x.id!=id});sv();pushC();render()}
+function adlV(){if(!U.ad)return home();return '<main>'+bk('admin','Til qoʻshish')+fld('ln','Til nomi (masalan: Ingliz tili)','')+'<div class="msg" id="er"></div><button class="cta" onclick="addL()">Til qoʻshish</button><div class="sh">Qoʻshilganlar</div>'+(DB.langs.length?'<div class="rows">'+DB.langs.map(function(l,i){return '<div class="row"><b>'+esc(l)+'</b><button class="del" onclick="delL('+i+')">✕</button></div>'}).join('')+'</div>':'<p class="mute">Hozircha til yoʻq</p>')+'</main>'}
+function addL(){var n=val('ln');if(!n)return ee('Til nomini yozing');if(DB.langs.some(function(x){return x.toLowerCase()===n.toLowerCase()}))return ee('Bu til allaqachon bor');DB.langs.push(n);sv();pushC();render()}
+function delL(i){DB.langs.splice(i,1);sv();pushC();render()}
+function games(){return hd2('Oʻyinlar')+'<main><div class="gc"><h2>Hozircha oʻyin yoʻq</h2><p class="mute">Yangi oʻyinlar tez orada qoʻshiladi.</p></div></main>'}
+function mk4(x){return{q:x.q,a:x.a,o:shuffle([x.a].concat(x.w))}}
+function startQ(){q={i:0,ok:0,p:null,m:'',it:shuffle(DB.qs).slice(0,10).map(mk4)};view='quiz';render()}
+function langsOf(){var o=[];DB.qs.forEach(function(x){var l=x.l;if(l&&l!=='Umumiy'&&o.indexOf(l)<0)o.push(l)});return o}
+function misV(){var ls=langsOf();
+ if(!ls.length)return hd2('Missiyalar')+'<main><div class="gc"><h2>Hozircha missiya yoʻq</h2><p class="mute">Savollarni admin qoʻshgach, missiyalar shu yerda qadam-baqadam paydo boʻladi.</p></div></main>';
+ if(ls.indexOf(ML)<0)ML=ls[0];
+ var all=DB.qs.filter(function(x){return (x.l||'Umumiy')===ML}),n=Math.ceil(all.length/5),d=(U.ms||{})[ML]||0,nd=[];
+ for(var i=1;i<=n;i++){var st=i<=d?'done':i==d+1?'cur':'lock',o=[0,50,80,50,0,-50,-80,-50][(i-1)%8];
+  nd.push('<div class="ms" style="transform:translateX('+o+'px)"><button class="mn '+st+'"'+(st=='lock'?' disabled':'')+' onclick="startM('+i+')">'+(st=='done'?CK:i)+'</button><small>'+(st=='cur'?'Boshlash':i+'-qadam')+'</small></div>')}
+ return hd2('Missiyalar')+'<main><div class="langs">'+ls.map(function(l){return '<button class="lang'+(l===ML?' on':'')+'" data-l="'+esc(l)+'" onclick="ML=this.dataset.l;render()">'+esc(l)+'</button>'}).join('')+'</div><p class="mute center">'+all.length+' ta savol, '+n+' ta qadam. Qadamni oʻtish uchun kamida 60% toʻgʻri javob bering.</p><div class="mp">'+nd.join('')+'</div></main>'}
+function startM(st){var ch=DB.qs.filter(function(x){return (x.l||'Umumiy')===ML}).slice((st-1)*5,st*5);if(!ch.length)return;
+ q={i:0,ok:0,p:null,m:'',mis:{l:ML,s:st},it:shuffle(ch).map(mk4)};view='quiz';render()}
+function quizV(){var it=q.it[q.i],n=q.it.length,d=q.p!==null,okk=d&&q.p===it.a;
+ return hd2(q.mis?'Missiya':q.lang?esc(q.lang):'Test')+'<main><div class="bar"><i style="width:'+(q.i/n*100)+'%"></i></div><p class="mute">'+(q.i+1)+' / '+n+'</p><h2>«'+it.q+'» qanday tarjima qilinadi?</h2><div class="opts">'+it.o.map(function(o){var c='';if(d){if(o===it.a)c=' good';else if(o===q.p)c=' bad'}return '<button class="opt'+c+'"'+(d?' disabled':'')+' data-v="'+o+'" onclick="pick(this.dataset.v)">'+o+'</button>'}).join('')+'</div>'+(d?'<div class="fb '+(okk?'good':'bad')+'">'+q.m+(okk?'':' Toʻgʻri javob: '+it.a)+'</div><button class="cta" onclick="nx()">'+(q.i+1<n?'Keyingisi':'Natijani koʻrish')+'</button>':'')+'</main>'}
+function pick(v){if(q.p!==null)return;q.p=v;var ok=v===q.it[q.i].a;if(ok)q.ok++;q.m=rnd(ok?OKM:BADM);snd(ok);render()}
+function nx(){if(q.i+1<q.it.length){q.i++;q.p=null;render();return}
+ var t=day(new Date()),y=day(new Date(Date.now()-864e5)),g=q.ok*10;
+ U.xp+=g;U.log[t]=(U.log[t]||0)+g;U.qz++;U.ok+=q.ok;if(q.mis){q.pass=q.ok>=Math.ceil(q.it.length*.6);if(q.pass){U.ms=U.ms||{};if((U.ms[q.mis.l]||0)<q.mis.s)U.ms[q.mis.l]=q.mis.s}}
+ if(U.last!==t){U.streak=U.last===y?U.streak+1:1;U.last=t}if(U.streak>U.rec)U.rec=U.streak;sv();view='result';render()}
+function resultV(){var n=q.it.length,ms=q.mis;
+ var t=ms?(q.pass?'Missiya bajarildi!':'Yana urinib koʻring!'):(q.ok==n?'Ajoyib natija!':q.ok>=n/2?'Yaxshi natija!':'Yana urinib koʻring!');
+ return hd2('Natija')+'<main class="center" style="padding-top:36px"><div class="big">'+q.ok+'/'+n+'</div><h2>'+t+'</h2><p class="mute">Siz '+(q.ok*10)+' XP oldingiz'+(ms?(q.pass?'. Keyingi qadam ochildi.':'. Qadamni oʻtish uchun kamida '+Math.ceil(n*.6)+' ta toʻgʻri javob kerak.'):'')+'</p>'+(ms?'<button class="cta" onclick="go(\'mis\')">Missiyalarga qaytish</button>':q.lang?'<button class="cta" onclick="startL(q.lang)">Yana oʻynash</button><button class="sec" onclick="go(\'qlang\')">Tillarga qaytish</button>':'<button class="cta" onclick="startQ()">Yana oʻynash</button><button class="sec" onclick="go(\'games\')">Oʻyinlarga qaytish</button>')+'</main>'}
+// people
+function tg(id){var i=U.fl.indexOf(id);if(i<0)U.fl.push(id);else U.fl.splice(i,1);sv();render()}
+function fbtn(u){if(u.id==U.id)return '';var f=U.fl.indexOf(u.id)>=0;return '<button class="fk'+(f?' on':'')+'" onclick="tg('+u.id+')">'+(f?'Kuzatilmoqda':'Kuzatish')+'</button>'}
+function ur(u){return '<div class="ur"><div onclick="openU('+u.id+')">'+av(u,48)+'</div><div class="t" onclick="openU('+u.id+')"><b>'+esc(u.name)+'</b><br><small>@'+esc(u.un)+'</small></div>'+fbtn(u)+'</div>'}
+function openU(id){if(id==U.id){ptab='m';go('profile');return}BK=view=='uprof'?BK:view;VU=id;ptab='m';go('uprof')}
+function fv(id,t){FV={id:id,tab:t};BK=view;go('follows')}
+function follows(){var u=ux(FV.id),a=DB.users.filter(function(x){return x.fl.indexOf(u.id)>=0}),b=u.fl.map(ux).filter(function(x){return x}),l=FV.tab=='fers'?a:b;
+ return '<main><div class="pt"><button class="back" onclick="go(\''+(u.id==U.id?'profile':'uprof')+'\')">‹</button><h1 style="font-size:20px">'+esc(u.name)+'</h1><span></span></div><div class="langs"><button class="lang'+(FV.tab=='fers'?' on':'')+'" onclick="FV.tab=\'fers\';render()">'+a.length+' Obunachi</button><button class="lang'+(FV.tab=='fing'?' on':'')+'" onclick="FV.tab=\'fing\';render()">'+b.length+' Obuna</button></div>'+(l.length?l.map(ur).join(''):'<p class="mute center">Hozircha hech kim yoʻq</p>')+'</main>'}
+
+// qidiruv
+function searchV(){return '<div class="sb"><button class="back" onclick="go(\'comm\')">‹</button><label class="si">'+SI+'<input id="sq2" placeholder="Post yoki muallif qidirish" value="'+esc(SQ)+'" oninput="SQ=this.value;$(\'sr\').innerHTML=sres()"></label></div><main><div id="sr">'+sres()+'</div></main>'}
+function sres(){var k=SQ.trim().toLowerCase();if(!k)return '';
+ var us=DB.users.filter(function(u){return u.id!=U.id&&(u.name.toLowerCase().indexOf(k)>=0||u.un.toLowerCase().indexOf(k)>=0)}),
+ ps=DB.posts.filter(function(p){var u=ux(p.u);return (p.t||'').toLowerCase().indexOf(k)>=0||(u&&(u.name.toLowerCase().indexOf(k)>=0||u.un.toLowerCase().indexOf(k)>=0))});
+ return (us.length?'<h2>Odamlar</h2>'+us.map(ur).join(''):'')+(ps.length?'<h2>Postlar</h2>'+ps.map(postH).join(''):'')||'<p class="mute center">Hech narsa topilmadi</p>'}
+// community
+function lkP(id){var p=DB.posts.filter(function(x){return x.id==id})[0];if(!p)return;var i=p.lk.indexOf(U.id);if(i<0)p.lk.push(U.id);else p.lk.splice(i,1);sv();render()}
+function delP(id){DB.posts=DB.posts.filter(function(x){return x.id!=id});sv();render()}
+function mor(b){var x=b.previousElementSibling;x.classList.toggle('open');b.textContent=x.classList.contains('open')?'Yigʻish':'Koʻproq'}
+function postH(p){var u=ux(p.u);if(!u)return '';var lk=p.lk.indexOf(U.id)>=0,lg=(p.t||'').length>130;
+ return '<div class="post"><div class="ph3"><div onclick="openU('+u.id+')">'+av(u,40)+'</div><div class="pr"><b onclick="openU('+u.id+')">'+esc(u.name)+'</b><small>'+ago(p.ts)+(p.l?' • '+esc(p.l):'')+'</small></div>'+((p.u==U.id||U.ad)?'<button class="del" onclick="delP('+p.id+')" aria-label="Oʻchirish">✕</button>':'')+'</div>'+(p.t?'<div class="bx"><div class="bt">'+esc(p.t).replace(/\n/g,'<br>')+'</div></div>'+(lg?'<button class="mo" onclick="mor(this)">Koʻproq</button>':''):'')+(p.a?'<audio controls src="'+p.a+'"></audio>':'')+'<div class="pf"><button class="hrt'+(lk?' on':'')+'" onclick="lkP('+p.id+')">'+(lk?'♥':'♡')+'</button><span>'+p.lk.length+'</span></div></div>'}
+function lchips(cur,fn){return '<div class="langs">'+langsAll().map(function(l){return '<button class="lang'+(l===cur?' on':'')+'" data-l="'+esc(l)+'" onclick="'+fn+'=this.dataset.l;render()">'+esc(l)+'</button>'}).join('')+'</div>'}
+function comm(){var ls=langsAll();if(ls.indexOf(CL)<0)CL=ls[0];if(!ls.length)return hd2('Hamjamiyat','<button class="hi" onclick="SQ=\'\';go(\'search\')" aria-label="Qidirish">'+SI+'</button>')+'<main>'+'<p class="mute center">Hozircha til yoʻq. Tillarni admin qoʻshadi.</p>'+'</main>';
+ var ps=DB.posts.filter(function(p){return (p.l||'Umumiy')===CL}).slice(0,40);
+ return hd2('Hamjamiyat','<button class="hi" onclick="SQ=\'\';go(\'search\')" aria-label="Qidirish">'+SI+'</button>')+'<main>'+lchips(CL,'CL')+(ps.length?ps.map(postH).join(''):'<p class="mute center">Bu tilda hali post yoʻq. Birinchi boʻlib yozing!</p>')+'</main><button class="fab" onclick="PL=CL;go(\'newpost\')"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 17.25V21h3.75L17.8 9.95l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>Post</button>'}
+function npV(){var ls=langsAll();if(ls.indexOf(PL)<0)PL=ls[0];
+ return '<main><div class="pt"><button class="back" onclick="go(\'comm\')">‹</button><h1 style="font-size:24px">Yangi post</h1><span></span></div><div class="sh" style="margin-top:6px">Qaysi til uchun?</div>'+lchips(PL,'PL')+'<label class="f"><small>Matn</small><textarea id="pt" rows="6" placeholder="Nima oʻylayapsiz?" oninput="ptxt=this.value">'+esc(ptxt)+'</textarea></label><div class="msg" id="er"></div><button class="cta" onclick="doPost()">Joylash</button></main>'}
+function doPost(){var t=ptxt.trim();if(!t)return ee('Matn yozing');
+ DB.posts.unshift({id:uid(),u:U.id,l:PL,t:t,ts:Date.now(),lk:[]});
+ if(!sv()){DB.posts.shift();return ee('Xotira toʻldi')}
+ ptxt='';CL=PL;go('comm')}
+// profile
+function chart(u){var d=[],mx=50,n=['Yak','Dush','Sesh','Chor','Pay','Jum','Shan'];
+ for(var i=6;i>=0;i--){var dt=new Date(Date.now()-i*864e5),x=u.log[day(dt)]||0;if(x>mx)mx=x;d.push([n[dt.getDay()],x])}
+ return '<h2>Haftalik natija</h2><p class="mute">Kunma-kun yigʻilgan XP</p><div class="chart">'+d.map(function(c){return '<div><i style="height:'+Math.round(c[1]/mx*100)+'%"></i><small>'+c[0]+'</small></div>'}).join('')+'</div>'}
+var PI={t:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm1.5 5v2h7V8zm0 4v2h7v-2zm0 4v2h4.5v-2z"/></svg>',o:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',f:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2 1-3.2 2-4.2.2 1.4.8 2.2 1.6 2.6C10.2 8.2 10.6 5 12 2z"/></svg>',v:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'};
+function pf(u){var me=u.id==U.id,t=ptab,body='';
+ if(t=='m')body='<div class="pg">'+[[PI.t,'#2D6CDF',u.qz,'Testlar'],[PI.o,'#1E8E5A',u.ok,'Toʻgʻri javob'],[PI.f,'#E8710A',u.streak+' kun','Ketma-ketlik'],[PI.v,'#7A4FD6',fmt(u.vt),'Video darslik vaqti']].map(function(x){return '<div class="pl"><span class="pli" style="background:'+x[1]+'">'+x[0]+'</span><span class="plt"><b>'+x[2]+'</b><small>'+x[3]+'</small></span></div>'}).join('')+'</div>'+chart(u);
+ if(t=='p'){var ps=DB.posts.filter(function(p){return p.u==u.id});body=ps.length?ps.map(postH).join(''):'<p class="mute center">Hali post yoʻq</p>'}
+ if(t=='n'){var np=DB.posts.filter(function(p){return p.u==u.id}).length,b=[['🏁','Birinchi test',u.qz>=1],['📘','5 ta test',u.qz>=5],['🔥','3 kunlik ketma-ketlik',u.rec>=3],['🏅','7 kunlik ketma-ketlik',u.rec>=7],['⭐','100 XP',u.xp>=100],['💬','Birinchi post',np>=1],['🤝','Birinchi obunachi',cnt(u.id)>=1]];body=b.map(function(x){return '<div class="bd'+(x[2]?'':' off')+'"><span>'+x[0]+'</span>'+x[1]+'</div>'}).join('')}
+ var tb=[['m','Maʼlumot'],['p','Postlar'],['n','Nishonlar']];
+ return '<main><div class="pt">'+(me?'<h1>Profil</h1><button class="gear" onclick="go(\'set\')" aria-label="Sozlamalar">⚙</button>':'<button class="back" onclick="go(\''+BK+'\')">‹</button><h1>Profil</h1><span></span>')+'</div><div class="ps">'+av(u,76)+'<div class="pi"><div class="pn">'+esc(u.name)+(u.ad&&me?'<span class="badge">Admin</span>':'')+'</div><div class="pc"><button onclick="fv('+u.id+',\'fing\')"><b>'+u.fl.length+'</b><small>Obuna</small></button><button onclick="fv('+u.id+',\'fers\')"><b>'+cnt(u.id)+'</b><small>Obunachi</small></button><div><b>'+u.xp+'</b><small>XP</small></div></div></div></div><p class="mute">@'+esc(u.un)+' • ID '+u.id+' • '+u.jy+'-yil qoʻshilgan</p>'+(me?'':'<button class="cta" style="margin:0" onclick="tg('+u.id+')">'+(U.fl.indexOf(u.id)>=0?'Kuzatilmoqda':'Kuzatish')+'</button>')+'<div class="ptabs">'+tb.map(function(x){return '<button class="'+(t==x[0]?'on':'')+'" onclick="ptab=\''+x[0]+'\';render()">'+x[1]+'</button>'}).join('')+'</div>'+body+'</main>'}
+function profile(){return pf(U)}
+function uprof(){var u=ux(VU);return u?pf(u):profile()}
+
+function setV(){var th=getTheme();
+ return '<main>'+bk('profile','Sozlamalar')+'<div class="pcard">'+av(U,56)+'<div><b>'+esc(U.name)+'</b><small>@'+esc(U.un)+'</small></div></div><div class="sh">Hisob</div>'+mrow(ICO.user,'Mening profilim','Maʼlumot va manzil',"MT='p';ME=false;go('myp')")+'<div class="sh">Koʻrinish</div><div class="seg">'+[['light','Yorugʻ'],['dark','Qorongʻu']].map(function(x){return '<button class="'+(th==x[0]?'on':'')+'" onclick="setTheme(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div>'+(CLOUD&&ADMIN_CODE&&!U.ad&&location.hash=='#admin'?'<div class="sh">Admin</div>'+fld('ac','Admin kodi','')+'<div class="msg" id="er"></div><button class="sec" onclick="getAdm()">Admin boʻlish</button>':'')+(U.ad?'<div class="sh">Boshqaruv</div>'+mrow(ICO.admin,'Admin panel','Video, savol, reklama, til',"go('admin')"):'')+'<button class="sec" style="margin-top:26px" onclick="logout()">Akkauntdan chiqish</button></main>'}
+function mypV(){var u=U,a=u.ar,p=MT=='p',h='<main>'+bk('set','Mening profilim')+'<div class="seg"><button class="'+(p?'on':'')+'" onclick="MT=\'p\';ME=false;render()">Profil</button><button class="'+(p?'':'on')+'" onclick="MT=\'a\';ME=false;render()">Manzil</button></div>';
+ if(!ME){var r=p?[['Ism',esc(u.name)],['Username','@'+esc(u.un)],['Yosh',u.age],['Jins',gIc(u.g,26)],['Faoliyat turi',esc(u.act)],['ID',u.id]]:[['Mamlakat',esc(a.c)||'—'],['Viloyat',esc(a.r)||'—'],['Tuman',esc(a.d)||'—'],['Mahalla',esc(a.m)||'—']];
+  return h+(p?'<div class="ctr">'+av(u,84)+'</div>':'')+'<div class="rows">'+r.map(function(x){return '<div class="row"><small>'+x[0]+':</small><b>'+x[1]+'</b></div>'}).join('')+'</div><button class="cta" onclick="G=U.g;ME=true;render()">Tahrirlash</button></main>'}
+ return h+(p?fld('nm','Ism',u.name)+fld('un','Username','@'+u.un,'text','oninput="uIn(this,'+u.id+')"')+'<div class="msg" id="um"></div>'+fld('age','Yosh',u.age,'number')+actSel(u.act)+gBtns():fld('c','Mamlakat',a.c)+fld('r','Viloyat',a.r)+fld('d','Tuman',a.d)+fld('m','Mahalla',a.m))+'<div class="msg" id="er"></div><button class="cta" onclick="'+(p?'saveP()':'saveA()')+'">Saqlash</button><button class="sec" onclick="ME=false;render()">Bekor qilish</button></main>'}
+function saveP(){var nm=val('nm'),age=+val('age');if(!nm)return ee('Ism boʻsh boʻlmasin');if(!chkU(U.id))return ee('Username toʻgʻri emas yoki band');if(!(age>=5&&age<=99))return ee('Yoshni toʻgʻri kiriting');
+ U.name=nm;U.un=val('un').replace(/^@/,'');U.age=age;U.act=val('act');U.g=G;sv();ME=false;render()}
+function saveA(){U.ar={c:val('c'),r:val('r'),d:val('d'),m:val('m')};sv();ME=false;render()}
+
+function go(v){view=v;window.scrollTo(0,0);render()}
+function render(){var a=$('app');
+ if(!U){a.innerHTML=authV();return}
+ var s=({home:home,comm:comm,games:games,quiz:quizV,newpost:npV,mis:misV,search:searchV,vid:vidV,admin:adminV,result:resultV,profile:profile,uprof:uprof,follows:follows,set:setV,myp:mypV,adv:advV,adq:adqV,ada:adaV,adl:adlV,free:freeV,flang:flangV,qlang:qlangV,spk:spk,call:callV,splv:splv,adlv:adlvV,code:codeV})[view]();
+ a.innerHTML=s+((['quiz','code','search','newpost','set','myp','admin','adv','adq','ada','adl','adlv','call'].indexOf(view)>=0)?'':nav())}
+// === Online soʻzlashuv: WebRTC (mikrofon) + CLOUD (Firebase) orqali tasodifiy juftlash ===
+var MICL=MIC.replace('width="18" height="18"','width="52" height="52"');
+var vcS='',vcP=null,vcPC=null,vcLS=null,vcId='',vcT0=0,vcLT=0,vcHB=0,vcPL=0,vcTK=0,vcTM=0,vcMu=false,vcBusy=0,vcInv=null,vcMsg='',RA=new Audio();RA.autoplay=true;
+function vj(p,m,b){var o={method:m||'GET'};if(b!==undefined){o.body=JSON.stringify(b);o.headers={'Content-Type':'application/json'}}return fetch(cl()+'/voice/'+p+'.json',o).then(function(r){return r.json()}).then(function(d){if(d&&d.error)throw new Error(d.error);return d})}
+function callV(){var hd='<main><div class="pt"><button class="back" onclick="vcEnd()">‹</button><h1 style="font-size:22px">Soʻzlashuv</h1><span></span></div>',b;
+ if(!CLOUD)return hd+'<div class="gc"><h2>Baza ulanmagan</h2><p class="mute">Online suhbat uchun fayl boshidagi CLOUD ga Firebase Realtime Database havolasini yozing.</p></div></main>';
+ if(vcS=='live')b='<div class="cl">'+av(vcP,96)+'<h2>'+esc(vcP.name)+'</h2><p class="mute" id="vct">00:00</p><button class="sec" onclick="vcMute()">'+(vcMu?'Mikrofonni yoqish':'Mikrofonni oʻchirish')+'</button><button class="sec" onclick="vcNext()">Keyingi odam</button><button class="cta" style="background:var(--bad);color:#fff;box-shadow:none" onclick="vcEnd()">Tugatish</button></div>';
+ else if(vcS=='err')b='<div class="cl"><h2>'+esc(vcMsg)+'</h2><button class="cta" onclick="vcStart()">Qayta urinish</button></div>';
+ else b='<div class="cl"><div class="pul">'+MICL+'</div><h2>'+(vcS=='conn'?'Ulanmoqda...':'Suhbatdosh qidirilmoqda...')+'</h2><p class="mute">Online odam topilishi bilan ulanasiz</p><button class="sec" onclick="vcEnd()">Bekor qilish</button></div>';
+ return hd+b+'</main>'}
+function vcClean(keep){clearInterval(vcHB);clearInterval(vcPL);clearInterval(vcTK);clearTimeout(vcTM);
+ var p=vcPC;vcPC=null;if(p)try{p.close()}catch(e){}
+ RA.srcObject=null;
+ if(CLOUD&&vcId){vj('queue/'+vcId,'DELETE').catch(function(){});if(vcInv)vj('queue/'+vcInv.k+'/inv/'+vcId,'DELETE').catch(function(){})}
+ vcInv=null;vcBusy=0;vcId='';
+ if(!keep&&vcLS){vcLS.getTracks().forEach(function(t){t.stop()});vcLS=null}}
+function vcEnd(){vcClean();vcS='';go('spk')}
+function vcFail(m){vcClean();vcS='err';vcMsg=m;render()}
+function vcStart(){if(!CLOUD){go('call');return}
+ vcClean();vcS='find';vcMu=false;go('call');
+ if(location.protocol==='file:')return vcFail('Fayl telefondan ochilgan, mikrofon ishlamaydi. Ilovani saytga (HTTPS) joylab, Chrome da oching');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.RTCPeerConnection)return vcFail(window.isSecureContext===false?'Mikrofon faqat HTTPS saytda ishlaydi':'Bu brauzer/ilova mikrofonni qoʻllamaydi');
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(s){
+  if(vcS!='find'){s.getTracks().forEach(function(t){t.stop()});return}
+  vcLS=s;vcSearch()}).catch(function(e){vcFail(e&&e.name=='NotAllowedError'?'Mikrofonga ruxsat berilmadi. Telefon sozlamalaridan ruxsat bering':'Mikrofon topilmadi yoki band')})}
+function vcSearch(){vcS='find';vcId=U.id+'-'+Date.now().toString(36);vcT0=Date.now();vcInv=null;vcBusy=1;
+ vj('queue/'+vcId,'PUT',{u:U.id,n:U.name,c:U.col,l:U.lv||'',t:Date.now()}).then(function(){vcBusy=0;vcHB=setInterval(function(){vj('queue/'+vcId,'PATCH',{t:Date.now()}).catch(function(){})},5000);vcPL=setInterval(vcPoll,1500);vcPoll()}).catch(function(e){vcFail(String(e&&e.message).indexOf('ermission')>=0?'Firebase ruxsat bermadi: Rules ni oching':'Internetga ulanib boʻlmadi')})}
+function vcNext(){vcClean(true);vcSearch();render()}
+function vcMute(){vcMu=!vcMu;if(vcLS)vcLS.getAudioTracks().forEach(function(t){t.enabled=!vcMu});render()}
+function vcMk(){var pc=vcPC=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]});
+ vcLS.getTracks().forEach(function(t){pc.addTrack(t,vcLS)});
+ pc.ontrack=function(e){RA.srcObject=e.streams[0];RA.play().catch(function(){})};
+ pc.onconnectionstatechange=function(){if(pc!==vcPC)return;var s=pc.connectionState;if(s=='connected')vcLive();else if(s=='failed'||s=='closed'){if(vcS=='live')vcFail('Aloqa uzildi');else vcNext()}};
+ return pc}
+function vcGather(pc){return new Promise(function(ok){if(pc.iceGatheringState=='complete')return ok();var d=function(){if(pc.iceGatheringState=='complete'){pc.removeEventListener('icegatheringstatechange',d);ok()}};pc.addEventListener('icegatheringstatechange',d);setTimeout(ok,4000)})}
+function vcPoll(){if(vcS!='find'||vcBusy)return;vcBusy=1;
+ var f=vcInv?vj('queue/'+vcInv.k):Promise.all([vj('queue/'+vcId),vj('queue')]);
+ f.then(function(r){vcBusy=0;if(vcS!='find')return;if(vcInv)vcChk(r);else vcScan(r[0],r[1]||{})}).catch(function(){vcBusy=0})}
+// kichik kalitli odam kattasiga taklif yuboradi, katta kalitli odam taklifni qabul qiladi
+function vcScan(mine,q){var now=Date.now(),w=now-vcT0,ks=Object.keys(q);
+ ks.forEach(function(k){if(q[k]&&now-q[k].t>60000)vj('queue/'+k,'DELETE').catch(function(){})});
+ if(mine&&mine.inv){var ik=Object.keys(mine.inv);if(ik.length)return vcAccept(ik[0],mine.inv[ik[0]])}
+ var c=ks.filter(function(k){var e=q[k];return e&&k>vcId&&!e.ans&&e.u!=U.id&&now-e.t<25000&&(e.l===(U.lv||'')||w>10000)});
+ if(c.length)vcInvite(rnd(c))}
+function vcInvite(k){vcBusy=1;vcInv={k:k,t:Date.now()};var pc=vcMk();
+ pc.createOffer({offerToReceiveAudio:true}).then(function(o){return pc.setLocalDescription(o)}).then(function(){return vcGather(pc)}).then(function(){
+  if(pc!==vcPC||vcS!='find')return;
+  return vj('queue/'+k+'/inv/'+vcId,'PUT',{n:U.name,c:U.col,s:pc.localDescription.sdp}).then(function(){vcBusy=0})
+ }).catch(function(){vcDrop()})}
+function vcDrop(){if(vcInv)vj('queue/'+vcInv.k+'/inv/'+vcId,'DELETE').catch(function(){});var p=vcPC;vcPC=null;if(p)try{p.close()}catch(e){}vcInv=null;vcBusy=0}
+function vcChk(e){
+ if(e&&e.ans&&e.ans.to==vcId){var pc=vcPC;vcS='conn';vcP={name:e.n,col:e.c};vcInv=null;clearInterval(vcHB);vcCT();render();
+  pc.setRemoteDescription({type:'answer',sdp:e.ans.s}).catch(vcNext);return}
+ if(!e||e.ans||Date.now()-vcInv.t>15000||Date.now()-e.t>25000)vcDrop()}
+function vcAccept(ik,iv){vcBusy=1;vcS='conn';vcP={name:iv.n,col:iv.c};clearInterval(vcPL);clearInterval(vcHB);vcCT();render();
+ var pc=vcMk();
+ pc.setRemoteDescription({type:'offer',sdp:iv.s}).then(function(){return pc.createAnswer()}).then(function(a){return pc.setLocalDescription(a)}).then(function(){return vcGather(pc)}).then(function(){
+  if(pc!==vcPC)return;return vj('queue/'+vcId+'/ans','PUT',{to:ik,n:U.name,c:U.col,s:pc.localDescription.sdp})
+ }).catch(vcNext)}
+function vcCT(){clearTimeout(vcTM);vcTM=setTimeout(function(){if(vcS=='conn')vcNext()},15000)}
+function vcLive(){if(vcS=='live')return;clearTimeout(vcTM);clearInterval(vcHB);clearInterval(vcPL);vcS='live';vcLT=Date.now();vcMu=false;
+ vj('queue/'+vcId,'DELETE').catch(function(){});
+ vcTK=setInterval(function(){var e=$('vct');if(e){var s=Math.floor((Date.now()-vcLT)/1000);e.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}},1000);render()}
+
+// === Foydalanuvchilar va postlarni Firebase bilan sinxronlash (users/<id>, posts/<id>) ===
+var SYN={u:'',p:{}},sT=0;
+function cj(o){return JSON.stringify(o,function(k,v){if(v&&typeof v=='object'&&!Array.isArray(v)){var r={};Object.keys(v).sort().forEach(function(x){r[x]=v[x]});return r}return v})}
+function fj(path,m,b){var o={method:m||'GET'};if(b!==undefined){o.body=JSON.stringify(b);o.headers={'Content-Type':'application/json'}}return fetch(cl()+'/'+path+'.json',o).then(function(r){return r.json()}).then(function(d){if(d&&d.error)throw new Error(d.error);return d})}
+function syncSoon(){if(!CLOUD)return;clearTimeout(sT);sT=setTimeout(syncNow,700)}
+function syncNow(){if(!CLOUD)return;
+ if(U){var uj=U.id+cj(U);if(SYN.u!==uj){SYN.u=uj;fj('users/'+U.id,'PUT',U).catch(function(){SYN.u=''})}}
+ var ids={};
+ DB.posts.forEach(function(p){ids[p.id]=1;var j=cj(p);if(SYN.p[p.id]!==j){SYN.p[p.id]=j;fj('posts/'+p.id,'PUT',p).catch(function(){delete SYN.p[p.id]})}});
+ Object.keys(SYN.p).forEach(function(id){if(!ids[id]){delete SYN.p[id];fj('posts/'+id,'DELETE').catch(function(){})}})}
+function pullUP(){if(!CLOUD)return Promise.resolve();
+ return Promise.all([fj('users'),fj('posts')]).then(function(r){var ru=r[0]||{},rp=r[1]||{},ch=false;
+  Object.keys(ru).forEach(function(k){var x=ru[k];if(!x||!x.id)return;x.fl=x.fl||[];x.log=x.log||{};
+   if(U&&x.id==U.id)return;
+   var i=-1;DB.users.forEach(function(u,n){if(u.id==x.id)i=n});
+   if(i<0){DB.users.push(x);ch=true}else if(cj(DB.users[i])!==cj(x)){DB.users[i]=x;ch=true}});
+  DB.users.forEach(function(u){if(!ru[u.id]){if(U&&u.id==U.id)SYN.u='';else fj('users/'+u.id,'PUT',u).catch(function(){})}});
+  var rid={};
+  Object.keys(rp).forEach(function(k){var x=rp[k];if(!x||!x.id)return;x.lk=x.lk||[];rid[x.id]=1;var i=-1;DB.posts.forEach(function(q2,n){if(q2.id==x.id)i=n});var j=cj(x);
+   if(i<0){DB.posts.push(x);SYN.p[x.id]=j;ch=true}
+   else if(SYN.p[x.id]===cj(DB.posts[i])&&j!==SYN.p[x.id]){DB.posts[i]=x;SYN.p[x.id]=j;ch=true}});
+  DB.posts=DB.posts.filter(function(p){if(SYN.p[p.id]!==undefined&&!rid[p.id]){delete SYN.p[p.id];ch=true;return false}return true});
+  DB.posts.sort(function(a,b){return b.ts-a.ts});
+  if(ch){sv();if(U&&['comm','profile','uprof','follows'].indexOf(view)>=0)render()}
+  syncNow()}).catch(function(){})}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)pullUP()});
+var pT=0;function pullSoon(){clearTimeout(pT);pT=setTimeout(pullUP,300)}
+function liveC(){if(!CLOUD||!window.EventSource)return;try{var es=new EventSource(cl()+'/posts.json');es.addEventListener('put',pullSoon);es.addEventListener('patch',pullSoon)}catch(e){}}
+ld();render();pullC();pullUP();liveC();setInterval(function(){if(!document.hidden)pullC()},300000);setInterval(function(){if(!document.hidden)pullUP()},60000);
+</script>
+</body>
+</html>
